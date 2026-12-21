@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나랑 닮은 AI 동물 화보</title>
+<style>
+:root{color-scheme:light;--bg:#fff4f1;--card:#fff;--ink:#3a2533;--line:#f3c9c0;--hot:#b8385a}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#251a22;--card:#34242f;--ink:#fdeef2;--line:#6b4558;--hot:#ff9db5}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all;line-height:1.6}
+main{max-width:28rem;margin:auto;padding:1.5rem 1rem 5rem}
+h1{margin:0;font-size:1.7rem}
+button{display:flex;gap:.9rem;align-items:center;width:100%;margin-top:.7rem;padding:1rem;font:inherit;text-align:left;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:18px;cursor:pointer}
+button span{font-size:2rem}
+button b{display:block;font-size:1.1rem}
+button.on{border-color:var(--hot)}
+#msg{position:fixed;left:0;right:0;bottom:0;margin:0;padding:.9rem;text-align:center;background:var(--hot);color:var(--bg);font-weight:700}
+#msg:empty{display:none}
+textarea{width:100%;box-sizing:border-box;margin-top:1rem;font:inherit}
+</style>
+</head>
+<body>
+<main>
+<h1>나랑 닮은 동물은?</h1>
+<p>하나 누르면 복사돼요. AI에 붙여 넣고 내 사진을 첨부하세요.</p>
+<div id="list"></div>
+<textarea id="t" rows="3" hidden></textarea>
+<p id="msg" role="status"></p>
+</main>
+<script>
+var D=[["🌸","화사한 화보","파스텔 꽃밭 화보"],["👘","한복 화보","우아한 한복 화보"],["🧶","겨울 화보","포근한 니트 겨울 화보"],["🎄","크리스마스","크리스마스 트리 앞 화보"],["📷","추억의 사진관","1990년대 사진관 화보"],["👑","동화 속 주인공","동화 속 왕실 화보"]];
+var list=document.getElementById('list'),t=document.getElementById('t'),msg=document.getElementById('msg');
+D.forEach(function(d){
+var b=document.createElement('button');
+b.innerHTML='<span>'+d[0]+'</span><div><b>'+d[1]+'</b>눌러서 복사</div>';
+b.onclick=function(){
+var q='이 사진과 닮은 동물을 네 기준으로 하나 골라 '+d[2]+'로 그려줘. 되묻지 마.';
+[].forEach.call(list.children,function(x){x.classList.toggle('on',x===b)});
+function done(){t.hidden=true;msg.textContent=d[1]+' 복사 완료!'}
+function fail(){t.hidden=false;t.value=q;t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+if(ok)done();else{msg.textContent='아래 글을 길게 눌러 복사하세요';t.scrollIntoView()}}
+if(navigator.clipboard)navigator.clipboard.writeText(q).then(done,fail);else fail();
+};
+list.appendChild(b);
+});
+</script>
+</body>
+</html>
